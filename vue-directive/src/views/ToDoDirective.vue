@@ -16,7 +16,7 @@ const todoComppleted = (selectedNo) => {
 };
 
 const delTodo = (selectedNo) => {
-  let delIdx = myNodelist.findIndex((info) => info.no == selectedNo);
+  let delIdx = myNodelist.findIndex((info) => info.id == selectedNo);
   myNodelist.splice(delIdx, 1);
 };
 const content = ref("");
@@ -24,6 +24,7 @@ const add = () => {
   let obj = {
     id: "0" + (Number(myNodelist.at(-1).id) + 1),
     content: content.value,
+    complete: false,
   };
   myNodelist.push(obj);
   content.value = "";

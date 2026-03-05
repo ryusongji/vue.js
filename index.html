@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const server = "https://jsonplaceholder.typicode.com/posts";
+
+      // 전체조회
+      fetch(server)
+        .then((resp) => resp.json())
+        .then((json) => console.log(json));
+
+      // 단건조회
+      fetch(server + "/1")
+        .then((resp) => resp.json())
+        .then((json) => console.log(json))
+        .catch((err) => console.log(err));
+      // 등록
+
+      fetch(server, {
+        method: "post",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          userid: 10,
+          title: "hello",
+          body: "hello world",
+        }),
+      })
+        .then((resp) => resp.json())
+        .then((result) => console.log(result))
+        .catch((err) => console.log(err));
+
+      // 수정
+
+      fetch(server + "/1", {
+        method: "put",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "q",
+          body: "hello world",
+        }),
+      })
+        .then((resp) => resp.json())
+        .then((json) => console.log(json))
+        .catch((err) => console.log(err));
+      // 삭제
+
+      fetch(server + "/2", {
+        method: "delete",
+      })
+        .then((resp) => resp.json())
+        .then((data) => {
+          console.log(data);
+        })
+        .catch((err) => console.log(err));
+    </script>
+  </body>
+</html>
